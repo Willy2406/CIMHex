@@ -42,6 +42,7 @@ class CimhexCard extends HTMLElement {
       layer: RAIN,
       opacity: 0.8,
       play_ms: 700,
+      proxy_base: "/api/hassio_ingress/cimhex_proxy",
       ...config,
     };
     this._layer = this._config.layer;

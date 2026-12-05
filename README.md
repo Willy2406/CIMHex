@@ -92,7 +92,7 @@ play_ms: 700
 
 | Option | Default | Description |
 | ------ | ------- | ----------- |
-| `proxy_base` | — | Proxy base URL (required) |
+| `proxy_base` | `/api/hassio_ingress/cimhex_proxy` | Proxy base URL (ingress default; override for LAN) |
 | `layer` | rain | Initial WMS layer |
 | `height` | `400` | Map height (px) |
 | `center` | `[46.6, 2.4]` | Map center |

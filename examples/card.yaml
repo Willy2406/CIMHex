@@ -1,6 +1,6 @@
 # Example CIMHex dashboard card
 type: custom:cimhex-card
-proxy_base: http://homeassistant.local:8099
+proxy_base: /api/hassio_ingress/cimhex_proxy
 layer: TOTAL_PRECIPITATION__GROUND_OR_WATER_SURFACE
 height: 500
 center: [46.6, 2.4]

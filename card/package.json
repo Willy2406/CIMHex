@@ -1,0 +1,20 @@
+{
+  "name": "cimhex-card",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CIMHex weather map card for Home Assistant (AROME forecast + past rain).",
+  "scripts": {
+    "build": "rollup -c",
+    "dev": "rollup -c -w"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^29.1.0",
+    "@rollup/plugin-node-resolve": "^15.2.3",
+    "@rollup/plugin-terser": "^0.4.4",
+    "rollup": "^4.9.0"
+  }
+}

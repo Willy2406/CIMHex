@@ -1,0 +1,24 @@
+# Secrets — never commit API keys / tokens
+secrets.yaml
+*.token
+token_*.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Node / card build
+node_modules/
+card/dist/*.map
+
+# Runtime cache
+cimhex_cache/
+*.cache
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

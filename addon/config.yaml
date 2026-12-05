@@ -1,0 +1,46 @@
+name: CIMHex Weather Map Proxy
+slug: cimhex_proxy
+description: >-
+  Local proxy for Météo-France AROME (WMS) and radar data. Keeps the API keys
+  server-side and caches responses so the browser never sees the token.
+version: "0.1.0"
+url: https://github.com/matt-nux/WeatherMap
+arch:
+  - aarch64
+  - amd64
+  - armv7
+  - armhf
+  - i386
+init: false
+startup: services
+boot: auto
+ports:
+  "8099/tcp": 8099
+ports_description:
+  "8099/tcp": "CIMHex proxy (not required for ingress)"
+options:
+  token_arome: "REDACTED"
+  token_radar: "REDACTED"
+  upstream_base: "https://portail-api.meteofrance.fr"
+  arome_dataset: "MF-NWP-HIGHRES-AROME-001-FRANCE-WMS"
+  radar_zone: "METROPOLE"
+  radar_maille: 500
+  radar_archive_dir: "/data/cimhex_radar"
+  radar_poll_seconds: 300
+  radar_retention_hours: 24
+  cache_dir: "/data/cimhex_cache"
+  cache_ttl_seconds: 3600
+  port: 8099
+schema:
+  token_arome: password
+  token_radar: password
+  upstream_base: str
+  arome_dataset: str
+  radar_zone: str
+  radar_maille: int
+  radar_archive_dir: str
+  radar_poll_seconds: int
+  radar_retention_hours: int
+  cache_dir: str
+  cache_ttl_seconds: int
+  port: port

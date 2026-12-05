@@ -1,0 +1,10 @@
+# Example CIMHex dashboard card
+type: custom:weathermap-card
+proxy_base: http://homeassistant.local:8099
+layer: TOTAL_PRECIPITATION__GROUND_OR_WATER_SURFACE
+height: 500
+center: [46.6, 2.4]
+zoom: 6
+home: [48.85, 2.35]
+opacity: 0.8
+play_ms: 700

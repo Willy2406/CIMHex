@@ -1,13 +1,14 @@
 # CIMHex — Carte Interactive Météo de l'Hexagone
+# WIP !! Do not install !!
 
 A Home Assistant weather map for France using **Météo-France AROME** (forecast)
 and **Météo-France radar mosaics** (past rain).
 
-- 🗺️ Map of France (Leaflet, `EPSG:4326`)
-- 🌧️ Rain · ❄️ Snow · 💨 Wind — AROME forecast layers
-- 🕒 Two-segment timeline: past rain (radar) + forecast (AROME) with a "now" divider
-- ▶️ Play/pause animation + layer switcher
-- 🔒 API keys stay server-side in a local proxy add-on — never in the browser
+- Map of France (Leaflet, `EPSG:4326`)
+- Rain, snow and wind — AROME forecast layers
+- Two-segment timeline: past rain (radar) + forecast (AROME) with a "now" divider
+- Play/pause animation + layer switcher
+- API keys stay server-side in a local proxy add-on — never in the browser
 
 > Weather data © **Météo-France** — attribution required.
 

@@ -98,6 +98,12 @@ class CimhexCard extends HTMLElement {
       zoom: this._config.zoom,
     });
     this._map = map;
+    // Leaflet often needs a nudge after the card is inserted into the DOM.
+    requestAnimationFrame(() => map.invalidateSize());
+    if (typeof ResizeObserver !== "undefined") {
+      this._ro = new ResizeObserver(() => map.invalidateSize());
+      this._ro.observe(el);
+    }
 
     L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
       attribution:
@@ -270,6 +276,12 @@ class CimhexCard extends HTMLElement {
     }
     const btn = this.shadowRoot.getElementById("cimhex-play");
     if (btn) btn.textContent = "▶";
+  }
+
+  connectedCallback() {
+    if (this._map) {
+      this._map.invalidateSize();
+    }
   }
 
   set hass(hass) {

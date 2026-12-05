@@ -17,7 +17,7 @@ const LAYER_PRESETS = [
   { value: WIND, label: "Wind" },
 ];
 
-class WeathermapCard extends HTMLElement {
+class CimhexCard extends HTMLElement {
   constructor() {
     super();
     this._map = null;
@@ -276,7 +276,7 @@ class WeathermapCard extends HTMLElement {
   }
 }
 
-customElements.define("cimhex-card", WeathermapCard);
+customElements.define("cimhex-card", CimhexCard);
 
 window.customCards = window.customCards || [];
 window.customCards.push({

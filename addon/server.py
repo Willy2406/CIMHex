@@ -161,7 +161,7 @@ class Proxy:
         if cached is not None:
             return cached
         if not self.token_arome:
-            raise web.HTTPException(status=503, reason="no API token configured")
+            raise web.HTTPException(reason="no API token configured")
         url = (
             f"{self.upstream}/public/arome/1.0/wms/"
             f"{self.arome_dataset}/GetCapabilities"
@@ -174,7 +174,7 @@ class Proxy:
         ) as up:
             body = await up.read()
             if up.status != 200:
-                raise web.HTTPException(status=up.status, reason="upstream error")
+                raise web.HTTPException(reason=f"upstream error ({up.status})")
             self._cache_put(key, body)
             return body
 
@@ -207,7 +207,7 @@ class Proxy:
         ) as up:
             body = await up.read()
             if up.status != 200:
-                raise web.HTTPException(status=up.status, reason="radar upstream error")
+                raise web.HTTPException(reason=f"radar upstream error ({up.status})")
             return body
 
     async def _radar_poll_once(self) -> None:

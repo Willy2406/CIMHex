@@ -276,11 +276,11 @@ class WeathermapCard extends HTMLElement {
   }
 }
 
-customElements.define("weathermap-card", WeathermapCard);
+customElements.define("cimhex-card", WeathermapCard);
 
 window.customCards = window.customCards || [];
 window.customCards.push({
-  type: "weathermap-card",
+  type: "cimhex-card",
   name: "CIMHex Weather Map",
   description: "AROME forecast + past rain map for France (Météo-France).",
 });

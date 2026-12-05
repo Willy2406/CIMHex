@@ -15,7 +15,7 @@ and **Météo-France radar mosaics** (past rain).
 ## Architecture
 
 ```
-Lovelelace card (weathermap-card)
+Lovelelace card (cimhex-card)
    │  /wms/AROME-001/GetMap   ·  /arome/manifest
    │  /radar/{z}/{x}/{y}.png  ·  /radar/manifest
    ▼
@@ -27,7 +27,7 @@ Two pieces:
 
 1. `addon/` — Python (aiohttp) proxy add-on: AROME WMS passthrough + radar
    decode/render + rolling 24h archive. Keeps the `apikey` server-side.
-2. `card/` — Lovelace custom card (`weathermap-card`) built with Rollup + Leaflet.
+2. `card/` — Lovelace custom card (`cimhex-card`) built with Rollup + Leaflet.
 
 ## Install
 
@@ -44,12 +44,12 @@ The proxy listens on port `8099`.
 
 ### 2. Card
 
-**Manual:** copy `card/dist/weathermap-card.js` to
-`config/www/community/weathermap-card/weathermap-card.js` and add a resource:
+**Manual:** copy `card/dist/cimhex-card.js` to
+`config/www/community/cimhex-card/cimhex-card.js` and add a resource:
 
 ```yaml
 resources:
-  - url: /local/community/weathermap-card/weathermap-card.js
+  - url: /local/community/cimhex-card/cimhex-card.js
     type: module
 ```
 
@@ -88,7 +88,7 @@ play_ms: 700
 | `cache_ttl_seconds` | `3600` | Cache lifetime |
 | `port` | `8099` | Listen port |
 
-### Card (`card/src/weathermap-card.js`)
+### Card (`card/src/cimhex-card.js`)
 
 | Option | Default | Description |
 | ------ | ------- | ----------- |
@@ -124,7 +124,7 @@ CIMHEX_RADAR_ARCHIVE_DIR=./cimhex_radar python server.py
 ```bash
 cd card
 npm install
-npm run build     # -> dist/weathermap-card.js
+npm run build     # -> dist/cimhex-card.js
 ```
 
 ## Security

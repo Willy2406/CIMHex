@@ -15,9 +15,9 @@ const cssString = () => ({
 });
 
 export default {
-  input: "src/weathermap-card.js",
+  input: "src/cimhex-card.js",
   output: {
-    file: "dist/weathermap-card.js",
+    file: "dist/cimhex-card.js",
     format: "module",
     sourcemap: true,
   },

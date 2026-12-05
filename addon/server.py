@@ -307,9 +307,22 @@ async def _health(request: web.Request) -> web.Response:
     return web.json_response({"status": "ok"})
 
 
+@web.middleware
+async def cors_middleware(request: web.Request, handler):
+    """Allow the browser card (different origin) to read proxy responses."""
+    if request.method == "OPTIONS":
+        resp = web.Response()
+    else:
+        resp = await handler(request)
+    resp.headers["Access-Control-Allow-Origin"] = "*"
+    resp.headers["Access-Control-Allow-Methods"] = "GET, OPTIONS"
+    resp.headers["Access-Control-Allow-Headers"] = "*"
+    return resp
+
+
 def make_app(opts: dict) -> web.Application:
     proxy = Proxy(opts)
-    app = web.Application()
+    app = web.Application(middlewares=[cors_middleware])
     app.router.add_get("/health", _health)
     app.router.add_get("/wms/AROME-001/GetMap", proxy.get_map)
     app.router.add_get("/wms/AROME-001/GetCapabilities", proxy.get_capabilities)

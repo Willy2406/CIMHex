@@ -19,8 +19,8 @@ ports:
 ports_description:
   "8099/tcp": "CIMHex proxy (not required for ingress)"
 options:
-  token_arome: "REDACTED"
-  token_radar: "REDACTED"
+  token_arome: ""
+  token_radar: ""
   upstream_base: "https://portail-api.meteofrance.fr"
   arome_dataset: "MF-NWP-HIGHRES-AROME-001-FRANCE-WMS"
   radar_zone: "METROPOLE"

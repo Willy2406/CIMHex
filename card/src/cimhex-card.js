@@ -105,9 +105,10 @@ class CimhexCard extends HTMLElement {
       this._ro.observe(el);
     }
 
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
       attribution:
-        "&copy; OpenStreetMap &copy; CARTO &middot; Weather &copy; M&eacute;t&eacute;o-France",
+        "&copy; OpenStreetMap contributors &middot; Weather &copy; M&eacute;t&eacute;o-France",
     }).addTo(map);
 
     if (this._config.home) {
